@@ -10,7 +10,7 @@ function Game:new()
     o.board = Board:new()
     o.players = {Player:new()}
     o.bag = Bag:new()
-    o.onTurn = 1
+    o.onTurn = love.math.random(#o.players)
     
     return setmetatable(o, self)
 end

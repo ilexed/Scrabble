@@ -1,4 +1,4 @@
-local bonusSquares, legend = unpack(require "engine.config.boardLayout" )
+local boardLayout = require "engine.config.boardLayout"
 local tile = require "engine.core.tile"
 
 local Board = {}
@@ -102,14 +102,14 @@ function Board:getBonus(row, col)
     if not self:inBounds(row, col) then
         return nil, "Attempted to index tile out of bounds at [" .. tostring(row) .. "][" .. tostring(col) .. "]"
     end
-    return legend[bonusSquares[row]:sub(col, col)]
+    return boardLayout.legend[boardLayout.bonusSquares[row]:sub(col, col)]
 end
 
-function Board:getBonusLetter(row, col)
+function Board:getBonusType(row, col)
     if not self:inBounds(row, col) then
         return nil, "Attempted to index tile out of bounds at [" .. tostring(row) .. "][" .. tostring(col) .. "]"
     end
-    return bonusSquares[row]:sub(col, col)
+    return boardLayout.bonusSquares[row]:sub(col, col)
 end
 
 function Board:errorIfIllegalPlay(row, col, vertical, word)

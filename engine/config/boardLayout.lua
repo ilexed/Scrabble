@@ -1,6 +1,6 @@
-local boardLayout - {}
+local boardLayout = {}
 
-local boardLayout.bonusSquares = {
+boardLayout.bonusSquares = {
     "T..d...T...d..T",
     ".D...t...t...D.",
     "..D...d.d...D..",
@@ -18,7 +18,7 @@ local boardLayout.bonusSquares = {
     "T..d...T...d..T",
 }
 
-local boardLayout.legend = {
+boardLayout.legend = {
     ["."] = {word = 1, letter = 1},
     ["d"] = {word = 1, letter = 2},
     ["t"] = {word = 1, letter = 3},
